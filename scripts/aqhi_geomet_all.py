@@ -110,7 +110,7 @@ def aqhi_to_color(val):
     if v <= 10: return AQHI_COLORS[9]
     return AQHI_COLORS[10]
 
-RETRY_WAITS = (10, 20, 40, 60, 60)  # seconds between tries of one page; GeoMet is often slow
+RETRY_WAITS = (10, 20, 40, 60, 60, 120, 180, 240, 300)  # seconds between tries of one page; GeoMet can be down for several minutes
 FCST_STOP_MIN = 35                  # past this many minutes, give up on forecasts so the observations still go out
 
 def get_page(url: str, params: Optional[Dict[str, Any]], stop_at: Optional[float] = None) -> Dict[str, Any]:
